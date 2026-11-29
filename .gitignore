@@ -1,0 +1,4 @@
+node_modules/
+__pycache__/
+desktop/dist/
+desktop/maths-files/

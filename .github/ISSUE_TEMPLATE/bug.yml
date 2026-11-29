@@ -1,0 +1,32 @@
+name: Bug
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead. A screenshot helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: maths
+    attributes:
+      label: The maths, if any
+      description: The expression you wrote or typed, e.g. x^2-5x+6=0
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Website
+        - Desktop app (Linux)
+        - Desktop app (Windows)
+        - Installed web app
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      description: e.g. Chrome 131 on Windows 11

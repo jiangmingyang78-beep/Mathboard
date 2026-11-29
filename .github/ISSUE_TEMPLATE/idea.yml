@@ -1,0 +1,11 @@
+name: Idea
+description: Suggest something new
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: What you're trying to do, and how Mathboard could help.
+    validations:
+      required: true

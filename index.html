@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathboard</title>
+  <meta name="description" content="An infinite whiteboard for smooth mouse drawing, shape snapping and handwritten maths. Works offline; boards stay on this computer.">
+  <meta name="theme-color" content="#1e1b1b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/app.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg id="icon-sprite" aria-hidden="true" style="display:none">
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol>
+    <symbol id="pen-tool" viewBox="0 0 24 24"><path d="m18 13-.654-4.736a4 4 0 00-2.756-3.266l-9.163-2.9a2 2 0 00-2.017.493l-.82.819a2 2 0 00-.492 2.017l2.9 9.163a4 4 0 003.266 2.756L13 18" /> <path d="M18.648 12.352a1.205 1.205 0 011.704 0l1.296 1.296a1.205 1.205 0 010 1.704l-6.296 6.296a1.205 1.205 0 01-1.704 0l-1.296-1.296a1.205 1.205 0 010-1.704z" /> <path d="m3 3 6.586 6.586" /> <circle cx="11" cy="11" r="2" /></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+    <symbol id="highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></symbol>
+    <symbol id="eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /> <path d="m5.082 11.09 8.828 8.828" /></symbol>
+    <symbol id="wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+    <symbol id="sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol>
+    <symbol id="paint-bucket" viewBox="0 0 24 24"><path d="M11 7 6 2" /> <path d="M18.992 12H2.041" /> <path d="M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595" /> <path d="m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33" /></symbol>
+    <symbol id="undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol>
+    <symbol id="redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" /></symbol>
+    <symbol id="contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 18a6 6 0 0 0 0-12v12z" /></symbol>
+    <symbol id="circle-question-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+    <symbol id="flashlight" viewBox="0 0 24 24"><path d="M12 13v1" /> <path d="M17 2a1 1 0 0 1 1 1v4a3 3 0 0 1-.6 1.8l-.6.8A4 4 0 0 0 16 12v8a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-8a4 4 0 0 0-.8-2.4l-.6-.8A3 3 0 0 1 6 7V3a1 1 0 0 1 1-1z" /> <path d="M6 6h12" /></symbol>
+    <symbol id="sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /> <path d="M15 3v5a1 1 0 0 0 1 1h5" /></symbol>
+    <symbol id="sigma" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" /></symbol>
+    <symbol id="volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
+    <symbol id="volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /> <path d="m16.5 14.5 5-5" /> <path d="m16.5 9.5 5 5" /></symbol>
+    <symbol id="trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+  </svg>
+  <canvas id="pictures"></canvas>
+  <canvas id="highlight"></canvas>
+  <canvas id="ink"></canvas>
+  <canvas id="invert"></canvas>
+  <canvas id="live"></canvas>
+  <div id="spotlight" hidden></div>
+
+  <header id="topbar">
+    <div class="bar board-bar">
+      <button type="button" id="boards-btn" class="icon-btn" title="Boards (B)" aria-label="Boards" aria-expanded="false" aria-controls="drawer">
+        <svg><use href="#menu"/></svg>
+      </button>
+    </div>
+
+    <div class="bar" id="toolbar" role="toolbar" aria-label="Tools">
+      <div id="tools" role="radiogroup" aria-label="Tool"></div>
+      <span class="sep"></span>
+      <div class="pen-only" id="colors" role="radiogroup" aria-label="Colour"></div>
+      <label class="pen-only custom-color" title="Custom colour">
+        <input type="color" id="custom-color" aria-label="Custom colour">
+        <svg aria-hidden="true"><use href="#plus"/></svg>
+      </label>
+      <button type="button" class="pen-only icon-btn" id="pen-settings-btn" title="Pen settings" aria-label="Pen settings" aria-expanded="false" aria-controls="pen-panel">
+        <svg><use href="#sliders-horizontal"/></svg>
+      </button>
+      <button type="button" class="pen-only icon-btn" id="fill-shapes" title="Fill shapes (S)" aria-label="Fill shapes" aria-pressed="false" aria-keyshortcuts="S">
+        <svg><use href="#paint-bucket"/></svg><kbd aria-hidden="true">S</kbd>
+      </button>
+      <span class="sep pen-only"></span>
+      <button type="button" class="icon-btn" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo">
+        <svg><use href="#undo-2"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">
+        <svg><use href="#redo-2"/></svg>
+      </button>
+      <span class="sep"></span>
+      <button type="button" class="icon-btn" id="negative" title="Negative: white on black (I)" aria-label="Negative" aria-pressed="false" aria-keyshortcuts="I">
+        <svg><use href="#contrast"/></svg><kbd aria-hidden="true">I</kbd>
+      </button>
+      <button type="button" class="icon-btn" id="spotlight-btn" title="Spotlight (L): dims all but the area round the mouse; [ and ] change its size" aria-label="Spotlight" aria-pressed="false" aria-keyshortcuts="L">
+        <svg><use href="#flashlight"/></svg><kbd aria-hidden="true">L</kbd>
+      </button>
+    </div>
+  </header>
+
+  <section id="pen-panel" class="panel" hidden aria-labelledby="pen-panel-title">
+    <h2><span class="panel-icon" id="pen-panel-icon" aria-hidden="true"></span><span id="pen-panel-title"></span></h2>
+    <div class="thickness" id="thickness" role="radiogroup" aria-label="Thickness"></div>
+    <div id="sliders"></div>
+    <label class="check"><span>Sharp ends</span><input type="checkbox" role="switch" id="sharp-ends"></label>
+    <label class="check"><span>Show stabiliser string</span><input type="checkbox" role="switch" id="show-string"></label>
+    <label class="check"><span>Straight lines</span><input type="checkbox" role="switch" id="straight-lines"></label>
+    <label class="check"><span>Erase highlighter only</span><input type="checkbox" role="switch" id="erase-highlight"></label>
+    <div class="note-colors" id="note-colors" role="radiogroup" aria-label="Note colour"></div>
+    <div class="panel-foot">
+      <button type="button" id="reset-pen" class="text-btn">Reset this pen</button>
+      <button type="button" id="reset-colors" class="text-btn">Reset colours</button>
+      <p class="hint">Gestures and keys <kbd>?</kbd></p>
+    </div>
+  </section>
+
+  <div id="zoombar" class="bar">
+    <button type="button" class="icon-btn" id="zoom-out" title="Zoom out (Ctrl −)" aria-label="Zoom out">
+      <svg><use href="#minus"/></svg>
+    </button>
+    <button type="button" id="zoom-label" class="zoom-label" title="Reset to 100% (Ctrl 0)">100%</button>
+    <button type="button" class="icon-btn" id="zoom-in" title="Zoom in (Ctrl +)" aria-label="Zoom in">
+      <svg><use href="#plus"/></svg>
+    </button>
+    <button type="button" class="text-btn" id="zoom-fit" title="Fit everything on screen">Fit</button>
+    <span class="sep"></span>
+    <button type="button" class="icon-btn" id="sound-btn" title="Sounds" aria-label="Sounds" aria-pressed="true">
+      <svg><use href="#volume-2"/></svg>
+    </button>
+    <button type="button" class="icon-btn" id="help-btn" title="Gestures and keys (?)" aria-label="Gestures and keys" aria-expanded="false" aria-controls="help-panel" aria-keyshortcuts="?">
+      <svg><use href="#circle-question-mark"/></svg>
+    </button>
+  </div>
+
+  <section id="help-panel" class="panel" hidden aria-labelledby="help-title">
+    <div class="drawer-head">
+      <h2 id="help-title">Gestures and keys</h2>
+      <button type="button" id="close-help" class="icon-btn" aria-label="Close" title="Close (Esc)">
+        <svg><use href="#x"/></svg>
+      </button>
+    </div>
+    <div class="help-groups">
+      <section>
+        <h3>Draw</h3>
+        <dl>
+          <dt>Hold still at the end</dt><dd>Snap to a line, arrow, circle, rectangle or triangle (rough, overshooting sketches are fine). A ring fills while you hold.</dd>
+          <dt>Line or arrow onto a note, picture or shape</dt><dd>It attaches, and follows when either end moves</dd>
+          <dt>Keep holding after a snap</dt><dd>A line or arrow follows the mouse</dd>
+          <dt><kbd>Shift</kbd> while drawing</dt><dd>Straight line</dd>
+          <dt>Right-drag</dt><dd>Erase</dd>
+          <dt><kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd></dt><dd>Marker, calligraphy nib, highlighter</dd>
+          <dt><kbd>+</kbd> by the colours</dt><dd>Pick a colour; it is kept as a swatch. Right-click a swatch to remove it</dd>
+          <dt><kbd>E</kbd> <kbd>N</kbd></dt><dd>Eraser, neaten handwriting (loop round it)</dd>
+          <dt><kbd>M</kbd></dt><dd>Maths: loop round handwritten maths to typeset it (the loop can be rough: parts sticking out are taken in); click an equation to edit its LaTeX, or empty space to type one: in words (derivative of sin x, integrate x^2 from 0 to 1, factor x^2-1, solve … for y) or LaTeX</dd>
+          <dt>End with <kbd>=</kbd>, or no <kbd>=</kbd> at all</dt><dd>Answered for you (fractions, roots, logs, 30°, %, ∫ … dx, d/dx, lim, Σ). An equation like x² − 5x + 6 = 0 or sin x = ½ is solved underneath, exactly where it can be, with the working for linear and quadratic ones; inequalities and matrices (products, inverse, det) too</dd>
+          <dt>Several lines in one loop</dt><dd>Each line is typeset. Equations like x + y = 3 and x − y = 1 are solved together (and graphed together, where they meet marked); worked steps (2x + 3 = 11, 2x = 8, x = 4) get a ✓ or ✗ beside each step</dd>
+          <dt>a = 3, f(x) = 3x</dt><dd>Sets a value or a function for answers and graphs on the board; then f(3) is answered with 9, and f′(3), f²(3) and f⁻¹(10) work too</dd>
+          <dt>y = …, f(x) = …, x² + y² = 4</dt><dd>Graphed underneath</dd>
+          <dt><kbd>S</kbd></dt><dd>Fill snapped shapes</dd>
+          <dt><kbd>T</kbd></dt><dd>Sticky note: click, or drag out its size. What you write on it moves with it</dd>
+          <dt>Right-click a pen, the eraser, the maths tool or the note tool</dt><dd>Its settings (thickness, straight highlighter lines; the eraser's size, or highlighter only; what maths gets answered, solved or graphed; the note colour)</dd>
+          <dt><kbd>Ctrl</kbd> <kbd>Z</kbd> / <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd></dt><dd>Undo, redo</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>Move around</h3>
+        <dl>
+          <dt>Arrow keys</dt><dd>Scroll; hold to keep going</dd>
+          <dt><kbd>Shift</kbd> + arrow</dt><dd>Jump most of a screen</dd>
+          <dt><kbd>W</kbd> or <kbd>Space</kbd> + drag</dt><dd>Pan (middle-drag too)</dd>
+          <dt>Scroll / <kbd>Ctrl</kbd> + scroll</dt><dd>Pan, zoom</dd>
+          <dt><kbd>Ctrl</kbd> <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></dt><dd>Zoom in, out, reset</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>Pictures, notes, equations and shapes</h3>
+        <dl>
+          <dt><kbd>Ctrl</kbd> <kbd>V</kbd> or drop</dt><dd>Add a picture</dd>
+          <dt><kbd>Shift</kbd> + drag</dt><dd>Move one, or resize a picture, equation or note from a corner. Its centre snaps in line with a sticky note's centre; hold <kbd>Alt</kbd> to move freely</dd>
+          <dt><kbd>Delete</kbd></dt><dd>Remove the one under the mouse</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>Boards and view</h3>
+        <dl>
+          <dt><kbd>B</kbd></dt><dd>Boards, and this board's paper: dotted, lined, squared or blank, in six colours</dd>
+          <dt><kbd>I</kbd></dt><dd>Negative: white on black</dd>
+          <dt>Speaker button</dt><dd>Sounds on or off</dd>
+          <dt><kbd>L</kbd></dt><dd>Spotlight; <kbd>[</kbd> <kbd>]</kbd> change its size</dd>
+          <dt><kbd>?</kbd></dt><dd>This list</dd>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <section id="tex-panel" class="panel" hidden aria-labelledby="tex-title">
+    <div class="drawer-head">
+      <h2 id="tex-title">Maths</h2>
+      <button type="button" id="close-tex" class="icon-btn" aria-label="Cancel" title="Cancel (Esc)">
+        <svg><use href="#x"/></svg>
+      </button>
+    </div>
+    <div id="tex-preview" class="tex-preview" aria-live="polite"></div>
+    <textarea id="tex-input" rows="2" spellcheck="false" autocomplete="off" aria-label="Maths, in words or LaTeX" placeholder="e.g. x^2-5x+6=0, sqrt(2)/2, derivative of sin x, integrate x^2 from 0 to 1, factor x^2-1"></textarea>
+    <div id="tex-keys" class="tex-keys" aria-label="Insert"></div>
+    <div class="panel-foot">
+      <p class="hint"><kbd>Enter</kbd> apply · <kbd>Esc</kbd> cancel</p>
+      <button type="button" id="apply-tex" class="primary-btn">Apply</button>
+    </div>
+  </section>
+
+  <aside id="drawer" class="panel" hidden aria-label="Boards">
+    <div class="drawer-head">
+      <h2>Boards</h2>
+      <button type="button" id="close-drawer" class="icon-btn" aria-label="Close" title="Close (Esc)">
+        <svg><use href="#x"/></svg>
+      </button>
+    </div>
+    <button type="button" id="new-board" class="primary-btn">New board</button>
+    <ul id="board-list"></ul>
+    <section class="paper" aria-labelledby="paper-title">
+      <h3 id="paper-title">Paper</h3>
+      <div class="paper-templates" id="paper-templates" role="radiogroup" aria-label="Pattern"></div>
+      <div class="paper-colors" id="paper-colors" role="radiogroup" aria-label="Paper colour"></div>
+      <p class="hint">For this board. New boards start on the same paper.</p>
+    </section>
+    <div class="drawer-actions">
+      <button type="button" id="export-png" class="text-btn">Export this board as PNG</button>
+      <button type="button" id="clear-board" class="text-btn danger">Clear this board</button>
+      <button type="button" id="export-backup" class="text-btn">Export backup of all boards</button>
+      <button type="button" id="import-backup" class="text-btn">Import backup…</button>
+      <input type="file" id="import-input" accept=".json,application/json" hidden>
+    </div>
+    <p class="hint">Boards save automatically in this browser. Export a backup now and then to keep a copy somewhere else.</p>
+    <p class="hint">Gestures and keys: press <kbd>?</kbd></p>
+  </aside>
+
+  <p id="status" role="status"></p>
+
+  <script src="sounds.js"></script>
+  <script src="ink.js"></script>
+  <script src="shapes.js"></script>
+  <script src="store.js"></script>
+  <script src="neaten.js"></script>
+  <script src="lines.js"></script>
+  <script src="maths.js"></script>
+  <script src="algebra.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

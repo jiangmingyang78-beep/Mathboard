@@ -1,0 +1,22 @@
+{
+  "comment": "Everything maths needs: shipped inside the installer (fetch-maths.mjs downloads them before a build) and, if missing, downloaded at start by main.js. Keep in step with algebra.js, maths.js and maths-worker.js. The model files are everything a read fetched, 4-bit (dtype q4).",
+  "files": [
+    "https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/all.min.js",
+    "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js",
+    "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5/dist/transformers.min.js",
+    "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5/dist/ort-wasm-simd-threaded.jsep.mjs",
+    "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5/dist/ort-wasm-simd-threaded.jsep.wasm",
+    "https://huggingface.co/onnx-community/TexTeller3-ONNX/resolve/main/config.json",
+    "https://huggingface.co/onnx-community/TexTeller3-ONNX/resolve/main/generation_config.json",
+    "https://huggingface.co/onnx-community/TexTeller3-ONNX/resolve/main/tokenizer_config.json",
+    "https://huggingface.co/onnx-community/TexTeller3-ONNX/resolve/main/tokenizer.json",
+    "https://huggingface.co/onnx-community/TexTeller3-ONNX/resolve/main/onnx/encoder_model_q4.onnx",
+    "https://huggingface.co/onnx-community/TexTeller3-ONNX/resolve/main/onnx/decoder_model_merged_q4.onnx"
+  ],
+  "licences": {
+    "nerdamer-license.txt": "https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/license.txt",
+    "mathjax-LICENSE.txt": "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/LICENSE",
+    "transformers-js-LICENSE.txt": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5/LICENSE",
+    "texteller3-onnx-README.md": "https://huggingface.co/onnx-community/TexTeller3-ONNX/resolve/main/README.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "mathboard-tests",
+  "private": true,
+  "description": "Tests for Mathboard's maths (not shipped).",
+  "scripts": { "test": "node algebra.test.mjs" },
+  "devDependencies": { "nerdamer": "1.1.13" }
+}

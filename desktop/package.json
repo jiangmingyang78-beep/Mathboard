@@ -1,0 +1,75 @@
+{
+  "name": "mathboard",
+  "productName": "Mathboard",
+  "version": "1.1.0",
+  "description": "An infinite whiteboard for smooth mouse drawing, shape snapping and handwritten maths.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "node fetch-maths.mjs && electron-builder",
+    "dist:linux": "node fetch-maths.mjs && electron-builder --linux",
+    "dist:win": "node fetch-maths.mjs && electron-builder --win",
+    "dist:mac": "node fetch-maths.mjs && electron-builder --mac",
+    "maths": "node fetch-maths.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.zmendless.mathboard",
+    "productName": "Mathboard",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "maths-files.json",
+      "package.json",
+      {
+        "from": "..",
+        "to": "web",
+        "filter": [
+          "index.html",
+          "style.css",
+          "manifest.webmanifest",
+          "sw.js",
+          "*.js",
+          "sounds/**",
+          "icons/**",
+          "!serve.py",
+          "!README.md",
+          "!desktop/**",
+          "!tests/**"
+        ]
+      }
+    ],
+    "icon": "../icons/app-512.png",
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Graphics",
+      "syncDesktopName": true
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "extraResources": [
+      {
+        "from": "maths-files",
+        "to": "maths-files"
+      }
+    ]
+  },
+  "desktopName": "mathboard.desktop"
+}

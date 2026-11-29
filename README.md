@@ -1,0 +1,79 @@
+# Mathboard
+
+An infinite whiteboard for students: draw smoothly with a mouse, write maths by hand, and get it typeset, solved and graphed.
+
+**[Open it in your browser](https://zmendless.github.io/Mathboard/)**, or run it yourself: `git clone https://github.com/zmendless/Mathboard && cd Mathboard && python3 serve.py`
+
+![Typing x^2-5x+6=0 with the maths tool: it is typeset and solved step by step](docs/demo.gif)
+
+<p align="center">
+  <img src="docs/board.png" width="49%" alt="The welcome board: an integral worked out and a quadratic solved step by step">
+  <img src="docs/negative.png" width="49%" alt="The same board in Negative mode, white on black">
+</p>
+
+Works offline, installs as an app, and keeps every board on your own computer. No account, nothing sent to a server.
+
+## Maths
+
+Write maths by hand, loop round it with the maths tool (M), and it is typeset and worked out.
+
+| | You write | You get |
+|---|---|---|
+| **Answers** | `12 × 7 =`, `∫₀¹ x² dx =`, `d/dx sin x =`, `log₂ 8 =` | the value, exact where possible |
+| **Equations** | `x² + x − 1 = 0`, `sin x = ½` | every real root, general solutions for trig |
+| **Working** | a linear or quadratic equation | each step: collect terms, the formula, the discriminant |
+| **Systems** | `x + y = 3` and `x − y = 1` together | the solution, graphed where they meet |
+| **Inequalities** | `x² − 4 ≥ 0` | x ≤ −2 or x ≥ 2 |
+| **Matrices** | `A⁻¹`, `Aᵀ`, `det A`, products and powers | the result |
+| **Graphs** | `y = …`, `f(x) = …`, `x² + y² = 4` | the curve, with roots and turning points |
+| **Checking** | the lines of your own working | a ✓ or ✗ on each step |
+
+Values and functions you set (`a = 3`, `f(x) = x²`) are used everywhere after. Click empty space with the maths tool to type instead, the way you'd say it: `solve x+2y=6 for y`, `integrate x^2 sin x from 0 to pi`, `limit sin(x)/x as x->0`, `plot x^2`, or LaTeX.
+
+## Drawing
+
+- Smooth mouse ink with a stabiliser, tapered ends, and a calligraphy nib.
+- Hold still at the end of a stroke and it snaps to a line, arrow, circle, rectangle or triangle.
+- A chisel-tip highlighter, sticky notes, pictures, and dotted, lined or squared paper.
+- Negative mode (I): white on black, with sticky notes that keep their colour.
+
+## Download
+
+The desktop app is on the [releases page](https://github.com/zmendless/Mathboard/releases): an AppImage for Linux and an installer for Windows. It includes everything the maths needs, the handwriting reader too, so it works offline from the first start.
+
+In Chrome or Edge you can also install the website as an app from the address bar.
+
+## Run it from source
+
+```bash
+python3 serve.py
+```
+
+Then open http://127.0.0.1:8765/. It is a static site, so any static host works too (it runs under a sub-path such as `/Mathboard/`). Boards belong to the address they were drawn at: move them with **Boards → Export backup of all boards** and **Import backup…**.
+
+The desktop app wraps the same files in Electron:
+
+```bash
+cd desktop
+npm install
+npm start
+npm run dist:linux
+npm run dist:win
+```
+
+## Tests
+
+```bash
+cd tests && npm install && npm test
+```
+
+## Credits
+
+- Logo: the integral sign from MathJax's TeX font (Apache-2.0).
+- Icons: [Lucide](https://lucide.dev/) v1.72.0, ISC (`icons/LICENSE`).
+- Sounds: Kenney's UI Audio pack, CC0 (`sounds/LICENSE.txt`).
+- Maths: [nerdamer](https://github.com/jiggzson/nerdamer) 1.1.13 (MIT), [MathJax](https://www.mathjax.org/) 3.2.2 (Apache-2.0), [transformers.js](https://github.com/huggingface/transformers.js) 3.7.5 (Apache-2.0) and the [TexTeller 3](https://huggingface.co/onnx-community/TexTeller3-ONNX) model (Apache-2.0).
+
+## Licence
+
+[MIT](LICENSE)
